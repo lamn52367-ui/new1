@@ -24,12 +24,16 @@ jobs:
         env:
           MODEL_URL: https://huggingface.co/second-state/Qwen2-1.5B-Instruct-GGUF/resolve/main/Qwen2-1.5B-Instruct-Q3_K_L.gguf
       - name: Build
+        shell: bash
         env:
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
           CEREBRAS_KEY: ${{ secrets.CEREBRAS_KEY }}
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
-        run: gradle assembleRelease --no-daemon
+        run: gradle assembleRelease --no-daemon 2>&1 | tee build.log
+      - name: Show errors only
+        if: failure()
+        run: grep -E "^e: |error:" build.log | cut -c1-220 | head -30
       - uses: actions/upload-artifact@v4
         with:
           name: DarrenAi-apk
