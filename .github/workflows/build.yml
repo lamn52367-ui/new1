@@ -30,10 +30,13 @@ jobs:
           CEREBRAS_KEY: ${{ secrets.CEREBRAS_KEY }}
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
-        run: gradle assembleRelease --no-daemon 2>&1 | tee build.log
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon 2>&1 | tee build.log
       - name: Show errors only
         if: failure()
-        run: grep -E "^e: |error:" build.log | cut -c1-220 | head -30
+        run: |
+          grep -E "^e: |error:" build.log | cut -c1-220 | head -30
       - uses: actions/upload-artifact@v4
         with:
           name: DarrenAi-apk
