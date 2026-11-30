@@ -22,7 +22,7 @@ jobs:
           curl -fL --retry 3 -o app/src/main/assets/model.gguf "$MODEL_URL"
           ls -lh app/src/main/assets/model.gguf
         env:
-          MODEL_URL: https://huggingface.co/bartowski/Qwen2-1.5B-Instruct-GGUF/resolve/main/Qwen2-1.5B-Instruct-Q3_K_L.gguf
+          MODEL_URL: https://huggingface.co/second-state/Qwen2-1.5B-Instruct-GGUF/resolve/main/Qwen2-1.5B-Instruct-Q3_K_L.gguf
       - name: Build
         env:
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
