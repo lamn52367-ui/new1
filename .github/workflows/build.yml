@@ -1,0 +1,34 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "ndk;26.1.10909125" "cmake;3.22.1"
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.7 }
+      - name: Download bundled model (Qwen2-1.5B-Instruct Q3_K_L)
+        run: |
+          mkdir -p app/src/main/assets
+          curl -fL --retry 3 -o app/src/main/assets/model.gguf "$MODEL_URL"
+          ls -lh app/src/main/assets/model.gguf
+        env:
+          MODEL_URL: https://huggingface.co/bartowski/Qwen2-1.5B-Instruct-GGUF/resolve/main/Qwen2-1.5B-Instruct-Q3_K_L.gguf
+      - name: Build
+        env:
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          CEREBRAS_KEY: ${{ secrets.CEREBRAS_KEY }}
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: gradle assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DarrenAi-apk
+          path: app/build/outputs/apk/release/*.apk
