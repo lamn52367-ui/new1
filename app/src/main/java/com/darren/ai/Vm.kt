@@ -84,7 +84,7 @@ class Vm(app: Application) : AndroidViewModel(app) {
     }
 
     fun attachDoc(uri: Uri) = viewModelScope.launch(Dispatchers.IO) {
-        try { val (n, t) = Docs.read(getApplication(), uri); docName = n; docText = t } catch (_: Exception) { docName = null }
+        try { val (n, t) = Docs.read(getApplication<android.app.Application>(), uri); docName = n; docText = t } catch (_: Exception) { docName = null }
     }
     fun attachImage(uri: Uri) = viewModelScope.launch(Dispatchers.IO) {
         try {

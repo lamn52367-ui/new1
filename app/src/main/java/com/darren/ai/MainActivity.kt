@@ -20,7 +20,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -36,9 +35,6 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -174,7 +170,7 @@ fun ChatScreen(vm: Vm, nav: (Screen) -> Unit) {
                             if (!mine && !m.text.startsWith("Welcome back") && m.options.isEmpty())
                                 Text("AI makes mistakes.", fontSize = 11.sp, fontStyle = FontStyle.Italic, modifier = Modifier.padding(start = 6.dp))
                             if (m.options.isNotEmpty()) {
-                                val (a, b) = m.options.split("|").let { it[0] to it.getOrElse(1) { it[0] } }
+                                val parts = m.options.split("|"); val a = parts[0]; val b = parts.getOrElse(1) { parts[0] }
                                 Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Button(onClick = { vm.choose(m, a) }) { Text(a) }
                                     Button(onClick = { vm.choose(m, b) }) { Text(b) }
